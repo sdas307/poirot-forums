@@ -1,0 +1,281 @@
+/* ========================
+   Base Theme Variables
+   ======================== */
+
+:root
+{
+    /* Dark Mode */
+    --bg: #f5f0e1;
+    --nav-bg: #4e5053;
+    --accent: #d4af37;
+    --text-main: #1e1e1e;
+    --text-secondary: #7c6f66;
+    --card-bg: #ffffff;
+    --card-border: #e0ded7;
+    --shadow: rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode
+{
+    /* Dark Mode */
+    --bg: #1e1e1e;
+    --nav-bg: #0d1b2a;
+    --accent: #d4af37;
+    --text-main: #f5f0e1;
+    --text-secondary: #cfafa0;
+    --card-bg: #2a2a2a;
+    --card-border: #3a3a3a;
+    --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* ========================
+   Base Layout Styles
+   ======================== */
+
+body
+{
+    /* font-family: 'Libre Baskerville', serif; */
+    font-family: "Raleway", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 16px;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+a
+{
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover
+{
+    text-decoration: underline;
+}
+
+/* ========================
+   Navigation Bar
+   ======================== */
+
+.navbar
+{
+    background-color: var(--nav-bg);
+    padding: 1rem 2rem;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--accent);
+}
+
+.navbar .logo
+{
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.navbar .menu a
+{
+    margin-left: 2rem;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* Container for dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-pfp {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 6px;
+    object-fit: cover;
+}
+
+/* Button that triggers dropdown */
+.dropbtn {
+    background-color: #333;
+    color: white;
+    padding: 10px 14px;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+/* Hidden dropdown content */
+.dropdown-content {
+    right: 0;
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    z-index: 1;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Dropdown links */
+.dropdown-content a {
+    color: black;
+    padding: 10px 14px;
+    text-decoration: none;
+    display: block;
+}
+
+/* Hover effect on links */
+.dropdown-content a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Optional: Change button color on hover */
+.dropdown:hover .dropbtn {
+    background-color: #555;
+}
+
+
+/* ========================
+   Container & Content
+   ======================== */
+
+.container
+{
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.heading
+{
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+.pfp-icons
+{
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 100px;
+    padding: 10px;
+}
+/* ========================
+   Card Component
+   ======================== */
+
+.card
+{
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--shadow);
+    transition: background-color 0.3s ease;
+}
+
+.card h2
+{
+    margin-top: 0;
+    color: var(--text-main);
+}
+
+.card p
+{
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ========================
+   Buttons & Forms
+   ======================== */
+
+.button
+{
+    background-color: var(--accent);
+    color: var(--bg);
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.button:hover
+{
+    opacity: 0.85;
+}
+
+form input, form select, form textarea
+{
+    width: 100%;
+    padding: 0.6rem;
+    margin: 0.5rem 0;
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+}
+
+/* ========================
+   Utility Classes
+   ======================== */
+
+.text-center
+{
+    text-align: center;
+}
+
+.mt-2
+{
+    margin-top: 2rem;
+}
+
+.mb-2
+{
+    margin-bottom: 2rem;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--nav-bg); /* or another suitable color */
+    color: var(--text-main); /* matches your dark/light theme text */
+    text-align: center;
+    padding: 1rem 0;
+    border-top: 2px solid var(--accent); /* adds a stylish top border */
+    flex-direction: column;
+    margin-top: auto; /* helps push it down in flex layout */
+}
+
+
+/* ========================
+   Dark Mode Toggle
+   ======================== */
+
+.toggle-switch
+{
+    margin-left: auto;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--accent);
+}
